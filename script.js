@@ -1,8 +1,6 @@
 // DKL customer inquiry board client (production requires Apps Script deployment).
 const CONFIG = {
-  apiUrl: 'https://script.google.com/macros/s/AKfycbwKjBOCrtrxnJyYz7ILXfzWTbSmNfcaI4bdukRpvnIEdpU7XKb90y1AxepzJ7uTiTV6/exec',
-  // Separate visitor-counter deployment; see docs/visitor-counter.md. Never reuse apiUrl.
-  visitorApiUrl: 'https://script.google.com/macros/s/AKfycbyIkY2iZJjZk32aUMWZXk6mCR54C7EWjirZIEN-In5qifL6q7fVUPX9L_96zuQNRX1W/exec'
+  apiUrl: 'https://script.google.com/macros/s/AKfycbwKjBOCrtrxnJyYz7ILXfzWTbSmNfcaI4bdukRpvnIEdpU7XKb90y1AxepzJ7uTiTV6/exec'
 };
 const $ = (id) => document.getElementById(id);
 // Page-style navigation: show only the selected section while keeping one stable GitHub Pages site.
