@@ -371,3 +371,6 @@ main>section{min-width:0}
 .contact-aside>.contact-aside-top{grid-row:1}
 .contact-aside>.contact-info{grid-row:3}
 .contact-aside>.aside-foot{grid-row:5}
+
+.direction-naver-card .btn{margin-top:18px}
+.direction-naver-card .direction-visual-mark small{margin-bottom:2px}
