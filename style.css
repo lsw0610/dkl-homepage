@@ -379,3 +379,5 @@ main>section{min-width:0}
 .service-card .service-illustration img.wall-art{width:auto;height:auto;max-width:74%;max-height:78%;object-fit:contain;filter:none}
 @media(min-width:441px) and (max-width:760px){.service-card .service-illustration img.wall-art{max-width:70%;max-height:76%}}
 @media(max-width:440px){.service-card .service-illustration img.wall-art{max-width:72%;max-height:76%}}
+
+.board-pager{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:20px 0 4px}.board-pager[hidden]{display:none}.board-pager button{min-width:36px;height:36px;padding:0 10px;border:1px solid #cbdce6;border-radius:5px;background:#fff;color:#194b69;font-weight:700;cursor:pointer}.board-pager button:hover:not(:disabled){background:#eff6fa}.board-pager button.is-current{background:#0c7897;border-color:#0c7897;color:#fff}.board-pager button:disabled{opacity:.4;cursor:default}

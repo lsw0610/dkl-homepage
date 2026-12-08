@@ -52,10 +52,44 @@ const status = $('formStatus');
 const boardStatus = $('boardStatus');
 const rows = $('inquiryRows');
 function textCell(tr, value, className) { const td=document.createElement('td');td.textContent=String(value||'');if(className)td.className=className;tr.append(td); }
-function renderRows(items) {
+const BOARD_PAGE_SIZE = 10;
+let boardItems = [], boardPage = 1;
+let boardPager = $('boardPager');
+if (!boardPager && rows) {
+  boardPager = document.createElement('nav');
+  boardPager.id = 'boardPager';
+  boardPager.className = 'board-pager';
+  boardPager.setAttribute('aria-label', '고객문의 페이지 이동');
+  const scroller = rows.closest('.board-table-scroll');
+  (scroller || rows.closest('table')).after(boardPager);
+}
+function renderPager(totalPages) {
+  if (!boardPager) return;
+  boardPager.replaceChildren();
+  if (totalPages <= 1) { boardPager.hidden = true; return; }
+  boardPager.hidden = false;
+  const add = (label, page, opts={}) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    if (opts.aria) b.setAttribute('aria-label', opts.aria);
+    if (opts.current) { b.className = 'is-current'; b.setAttribute('aria-current', 'page'); }
+    if (opts.disabled) b.disabled = true;
+    else b.addEventListener('click', () => { boardPage = page; renderRows(boardItems, true); });
+    boardPager.append(b);
+  };
+  add('‹', boardPage - 1, { aria: '이전 페이지', disabled: boardPage === 1 });
+  for (let i = 1; i <= totalPages; i++) add(String(i), i, { current: i === boardPage, aria: i + '페이지' });
+  add('›', boardPage + 1, { aria: '다음 페이지', disabled: boardPage === totalPages });
+}
+function renderRows(items, keepPage) {
+  boardItems = items;
+  const totalPages = Math.max(1, Math.ceil(items.length / BOARD_PAGE_SIZE));
+  boardPage = keepPage ? Math.min(Math.max(1, boardPage), totalPages) : 1;
   rows.replaceChildren();
-  if (!items.length) {const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=4;td.className='empty-row';td.textContent='공개 승인된 상담 내역이 없습니다.';tr.append(td);rows.append(tr);return;}
-  items.forEach((item,index)=>{const tr=document.createElement('tr');textCell(tr,index+1);textCell(tr,item.title,'board-title');textCell(tr,item.date);textCell(tr,item.status,'board-status-cell');rows.append(tr);});
+  if (!items.length) {const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=4;td.className='empty-row';td.textContent='공개 승인된 상담 내역이 없습니다.';tr.append(td);rows.append(tr);renderPager(1);return;}
+  const start = (boardPage - 1) * BOARD_PAGE_SIZE;
+  items.slice(start, start + BOARD_PAGE_SIZE).forEach((item,index)=>{const tr=document.createElement('tr');textCell(tr,start+index+1);textCell(tr,item.title,'board-title');textCell(tr,item.date);textCell(tr,item.status,'board-status-cell');rows.append(tr);});
+  renderPager(totalPages);
 }
 
 // Projects auto-sync: reads only approved public rows via Apps Script POST.
