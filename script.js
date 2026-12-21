@@ -2,7 +2,10 @@
 const CONFIG = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwKjBOCrtrxnJyYz7ILXfzWTbSmNfcaI4bdukRpvnIEdpU7XKb90y1AxepzJ7uTiTV6/exec',
   // Separate visitor-counter deployment; see docs/visitor-counter.md. Never reuse apiUrl.
-  visitorApiUrl: 'https://script.google.com/macros/s/AKfycbyIkY2iZJjZk32aUMWZXk6mCR54C7EWjirZIEN-In5qifL6q7fVUPX9L_96zuQNRX1W/exec'
+  visitorApiUrl: 'https://script.google.com/macros/s/AKfycbyIkY2iZJjZk32aUMWZXk6mCR54C7EWjirZIEN-In5qifL6q7fVUPX9L_96zuQNRX1W/exec',
+  // Google Ads conversion '상담 접수 완료'. Fill conversionLabel from the Ads tag setup; empty means no conversion is sent.
+  googleAdsId: 'AW-18641663354',
+  googleAdsConversionLabel: ''
 };
 const $ = (id) => document.getElementById(id);
 // Page-style navigation: show only the selected section while keeping one stable GitHub Pages site.
@@ -205,6 +208,7 @@ window.addEventListener('message',event=>{
    const receipt=$('consultSuccess');
    $('consultReceiptNo').textContent=data.number||'접수번호 확인 필요';
    $('consultEmailNotice').textContent=data.customerEmailSent?'입력하신 이메일로 접수 확인 메일을 발송했습니다.':'이메일을 입력하지 않았거나 확인 메일이 발송되지 않았습니다. 접수번호를 보관해 주세요.';
+   if(typeof gtag==='function' && CONFIG.googleAdsConversionLabel) gtag('event','conversion',{send_to:CONFIG.googleAdsId+'/'+CONFIG.googleAdsConversionLabel});
    form.hidden=true;
    receipt.hidden=false;
    receipt.scrollIntoView({behavior:'smooth',block:'center'});
