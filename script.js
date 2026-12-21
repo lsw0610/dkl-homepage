@@ -27,7 +27,7 @@ function showPage(){
    if(active)link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
  });
- document.title=(page==='home'?'(주)디케이엘':({about:'회사소개',certifications:'인증현황',services:'사업분야',process:'업무절차',coverage:'서비스 지역',projects:'수행실적',directions:'오시는 길',contact:'고객문의'}[page]+' | (주)디케이엘'));
+ document.title=(page==='home'?'DKL':({about:'회사소개',certifications:'인증현황',services:'사업분야',process:'업무절차',coverage:'서비스 지역',projects:'수행실적',directions:'오시는 길',contact:'고객문의'}[page]+' | DKL'));
  // Subsection links in the company profile still scroll to their own target.
  requestAnimationFrame(()=>{
    if(sectionToPage[hash]){
