@@ -5,7 +5,7 @@ const CONFIG = {
   visitorApiUrl: 'https://script.google.com/macros/s/AKfycbyIkY2iZJjZk32aUMWZXk6mCR54C7EWjirZIEN-In5qifL6q7fVUPX9L_96zuQNRX1W/exec',
   // Google Ads conversion '상담 접수 완료'. Fill conversionLabel from the Ads tag setup; empty means no conversion is sent.
   googleAdsId: 'AW-18641663354',
-  googleAdsConversionLabel: ''
+  googleAdsConversionLabel: 'E8ljCOW6tNAdEPrqhLlF'
 };
 const $ = (id) => document.getElementById(id);
 // Page-style navigation: show only the selected section while keeping one stable GitHub Pages site.
